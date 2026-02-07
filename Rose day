@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rose Day</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(to right, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+/* Click Rose Screen */
+#startScreen{
+    cursor:pointer;
+    color:white;
+    animation:pulse 2s infinite;
+}
+
+#startScreen h1{
+    font-size:26px;
+}
+
+#startScreen .bigRose{
+    font-size:120px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* Message Screen */
+#messageScreen{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    color:white;
+    padding:20px;
+}
+
+/* Romantic Text */
+.message{
+    font-size:26px;
+    max-width:600px;
+    line-height:1.6;
+    animation:fadeIn 2s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Dudu Bubu Bear */
+.bear{
+    width:160px;
+    height:160px;
+    background:white;
+    border-radius:50%;
+    position:relative;
+    margin-top:40px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.ear{
+    width:50px;
+    height:50px;
+    background:white;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+}
+
+.left-ear{ left:-10px; }
+.right-ear{ right:-10px; }
+
+.eye{
+    width:15px;
+    height:15px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:60px;
+}
+
+.left-eye{ left:45px; }
+.right-eye{ right:45px; }
+
+.mouth{
+    width:30px;
+    height:15px;
+    border-bottom:3px solid black;
+    border-radius:0 0 20px 20px;
+    position:absolute;
+    bottom:40px;
+    left:65px;
+}
+
+.rose{
+    font-size:40px;
+    position:absolute;
+    bottom:-35px;
+    left:60px;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:red;
+    font-size:22px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float{
+    0%{ transform: translateY(100vh); opacity:1; }
+    100%{ transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Click Rose Screen -->
+<div id="startScreen" onclick="openMessage()">
+    <div class="bigRose">🌹</div>
+    <h1>Click The Rose</h1>
+</div>
+
+<!-- Message Screen -->
+<div id="messageScreen">
+
+<div class="message">
+🌹 <b>Happy Rose Day Ishi</b> 🌹 <br><br>
+
+Like a rose spreads fragrance in every breeze, <br>
+Your love fills my life with endless happiness and peace. <br><br>
+
+❤️ <b>From Avi</b>
+</div>
+
+<div class="bear">
+    <div class="ear left-ear"></div>
+    <div class="ear right-ear"></div>
+    <div class="eye left-eye"></div>
+    <div class="eye right-eye"></div>
+    <div class="mouth"></div>
+    <div class="rose">🌹</div>
+</div>
+
+</div>
+
+<script>
+function openMessage(){
+    document.getElementById("startScreen").style.display="none";
+    document.getElementById("messageScreen").style.display="flex";
+}
+
+/* Floating Hearts */
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },5000);
+}
+
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
